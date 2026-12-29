@@ -1,0 +1,18 @@
+{
+  "aciklama": "Anahtar kelimeler sözcük başından eşleşir: 'hastane' hem 'hastaneler' hem 'hastanelerin' sözcüğünü bulur.",
+  "konular": {
+    "Denetim ve ruhsat": ["özel hastane", "yataklı tedavi", "sağlık hizmetlerinin denetimi", "sağlık tesis", "sağlık kuruluş", "ayakta teşhis", "muayenehane", "hastane"],
+    "Kalite ve akreditasyon": ["sağlıkta kalite", "akreditasyon enstitüsü", "tüska", "hasta güvenliği", "klinik kalite"],
+    "Sağlık turizmi": ["sağlık turizmi", "turistin sağlığı"],
+    "Hasta hakları ve veri": ["hasta hakları", "kişisel sağlık veri", "kişisel verilerin korunması", "sağlık bilgi"],
+    "Tanıtım": ["sağlık hizmetlerinde tanıtım"],
+    "SUT ve ödeme": ["sağlık uygulama tebliği", "sağlık hizmetleri fiyatlandırma", "genel sağlık sigortası"],
+    "İlaç ve tıbbi cihaz": ["beşeri tıbbi", "tıbbi cihaz", "ilaç", "eczane", "eczacı", "kan ve kan ürünleri", "biyosidal"],
+    "Personel ve eğitim": ["sağlık meslek", "sağlık personel", "tıpta ve diş", "tıpta uzmanlık", "tabip", "hekim", "hemşire", "ebelik"],
+    "İş sağlığı ve güvenliği": ["iş sağlığı", "işyeri hekim", "işyeri hemşire", "iş güvenliği uzman", "radyasyon güvenliği"],
+    "Atık ve çevre": ["tıbbi atık", "tehlikeli atık", "atık yönetimi", "atıkların karayolunda"],
+    "Klinik hizmetler": ["yoğun bakım", "acil sağlık", "ambulans", "diyaliz", "organ ve doku", "üremeye yardımcı", "tıbbi laboratuvar", "genetik hastalık", "bulaşıcı hastalık", "evde sağlık", "fizik tedavi", "radyoloji", "ağız ve diş sağlığı"]
+  },
+  "haric": ["üniversitesi", "endüstri bölgesi", "atama", "kamulaştırıl", "hibe anlaşması", "hayvan"],
+  "kurumlar": ["sağlık bakanlığından", "türkiye ilaç ve tıbbi cihaz kurumundan"]
+}

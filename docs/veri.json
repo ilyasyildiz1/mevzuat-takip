@@ -1,0 +1,174 @@
+{
+ "sonKontrol": "2026-12-29T13:45+03:00",
+ "gunler": {
+  "2026-12-26": {
+   "durum": "tamam"
+  },
+  "2026-12-27": {
+   "durum": "tamam"
+  },
+  "2026-12-28": {
+   "durum": "tamam"
+  },
+  "2026-12-29": {
+   "durum": "tamam"
+  }
+ },
+ "kayitlar": [
+  {
+   "id": "20261229-3",
+   "tarih": "2026-12-29",
+   "bolum": "YÖNETMELİKLER",
+   "baslik": "Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-3.htm",
+   "tur": "Değişiklik",
+   "konular": [
+    "Sağlık turizmi"
+   ],
+   "ozet": {
+    "degisen": [
+     {
+      "eski": "Portala",
+      "yeni": "EKİP ve Portal üzerinden"
+     },
+     {
+      "eski": "29/7/2023 tarihli ve 32263 sayılı",
+      "yeni": "12/11/2025 tarihli ve 33075 sayılı"
+     },
+     {
+      "eski": "Yetki belgesi",
+      "yeni": "EK-4 ve EK-5’te yer alan idari yaptırımlar neticesinde yetki belgesi"
+     },
+     {
+      "eski": "31/12/2026",
+      "yeni": "1/7/2028"
+     }
+    ],
+    "kaldirilan": [],
+    "yururluk": "Bu Yönetmelik yayımı tarihinde yürürlüğe girer.",
+    "madde": 14
+   },
+   "not": null,
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  },
+  {
+   "id": "20261229-2",
+   "tarih": "2026-12-29",
+   "bolum": "YÖNETMELİKLER",
+   "baslik": "Sağlık Hizmetlerinin Denetimine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-2.htm",
+   "tur": "Yayım",
+   "konular": [
+    "Denetim ve ruhsat"
+   ],
+   "ozet": {
+    "degisen": [],
+    "kaldirilan": [
+     "Özel Sağlık Tesislerinin Denetimi Hakkında Yönetmelik"
+    ],
+    "yururluk": "Bu Yönetmelik 1/1/2027 tarihinde yürürlüğe girer.",
+    "madde": 42
+   },
+   "not": null,
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  },
+  {
+   "id": "20261228-6",
+   "tarih": "2026-12-28",
+   "bolum": "GENELGE",
+   "baslik": "IV. Ulusal İş Sağlığı ve Güvenliği Politika Belgesi (2027-2031) ile İlgili 2026/17 Sayılı Cumhurbaşkanlığı Genelgesi",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-6.pdf",
+   "tur": "Yayım",
+   "konular": [
+    "İş sağlığı ve güvenliği"
+   ],
+   "ozet": null,
+   "not": "Metin PDF olduğu için ayrıntı çıkarılamadı.",
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  },
+  {
+   "id": "20261224-19",
+   "tarih": "2026-12-24",
+   "bolum": "YÖNETMELİKLER",
+   "baslik": "Yataklı Tedavi Kurumları İşletme Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (Karar Sayısı: 12147)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-19.pdf",
+   "tur": "Değişiklik",
+   "konular": [
+    "Denetim ve ruhsat"
+   ],
+   "ozet": null,
+   "not": "Metin PDF olduğu için ayrıntı çıkarılamadı.",
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  },
+  {
+   "id": "20261224-17",
+   "tarih": "2026-12-24",
+   "bolum": "CUMHURBAŞKANI KARARLARI",
+   "baslik": "5510 Sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanununun Geçici 108 inci Maddesinin Uygulanma Süresinin 31/12/2027 Tarihine Kadar Uzatılması Hakkında Karar (Karar Sayısı: 12145)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf",
+   "tur": "Yayım",
+   "konular": [
+    "SUT ve ödeme"
+   ],
+   "ozet": null,
+   "not": "Metin PDF olduğu için ayrıntı çıkarılamadı.",
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  },
+  {
+   "id": "20261222-3",
+   "tarih": "2026-12-22",
+   "bolum": "TEBLİĞ",
+   "baslik": "Beşeri Tıbbi Ürünlerin Fiyatlandırılması Hakkında Tebliğde Değişiklik Yapılmasına Dair Tebliğ",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-3.htm",
+   "tur": "Değişiklik",
+   "konular": [
+    "İlaç ve tıbbi cihaz"
+   ],
+   "ozet": {
+    "degisen": [],
+    "kaldirilan": [],
+    "yururluk": "Bu Tebliğ yayımı tarihinde yürürlüğe girer.",
+    "madde": 5
+   },
+   "not": null,
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  },
+  {
+   "id": "20261212-4",
+   "tarih": "2026-12-12",
+   "bolum": "TEBLİĞLER",
+   "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-4.pdf",
+   "tur": "Yayım",
+   "konular": [
+    "SUT ve ödeme"
+   ],
+   "ozet": null,
+   "not": "Metin PDF olduğu için ayrıntı çıkarılamadı.",
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  },
+  {
+   "id": "20261212-3",
+   "tarih": "2026-12-12",
+   "bolum": "TEBLİĞLER",
+   "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-3.pdf",
+   "tur": "Değişiklik",
+   "konular": [
+    "SUT ve ödeme"
+   ],
+   "ozet": null,
+   "not": "Metin PDF olduğu için ayrıntı çıkarılamadı.",
+   "bildirildi": true,
+   "kaynak": "Resmî Gazete"
+  }
+ ],
+ "kaynaklar": {}
+}

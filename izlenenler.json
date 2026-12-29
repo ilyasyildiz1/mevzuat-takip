@@ -1,0 +1,22 @@
+{
+  "mevzuat": [
+    {"no": 41265, "tur": 7, "ad": "Özel Hastaneler Yönetmeliği", "konu": "Denetim ve ruhsat"},
+    {"no": 47464, "tur": 7, "ad": "Sağlık Hizmetlerinin Denetimine İlişkin Usul ve Esaslar Hakkında Yönetmelik", "konu": "Denetim ve ruhsat"},
+    {"no": 20859, "tur": 7, "ad": "Sağlıkta Kalitenin Geliştirilmesi ve Değerlendirilmesine Dair Yönetmelik", "konu": "Kalite ve akreditasyon"},
+    {"no": 42376, "tur": 7, "ad": "Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelik", "konu": "Sağlık turizmi"},
+    {"no": 4847, "tur": 7, "ad": "Hasta Hakları Yönetmeliği", "konu": "Hasta hakları ve veri"},
+    {"no": 32610, "tur": 7, "ad": "Kişisel Sağlık Verileri Hakkında Yönetmelik", "konu": "Hasta hakları ve veri"},
+    {"no": 42694, "tur": 7, "ad": "Sağlık Hizmetlerinde Tanıtım ve Bilgilendirme Faaliyetleri Hakkında Yönetmelik", "konu": "Tanıtım"},
+    {"no": 16924, "tur": 7, "ad": "İş Sağlığı ve Güvenliği Hizmetleri Yönetmeliği", "konu": "İş sağlığı ve güvenliği"},
+    {"no": 16925, "tur": 7, "ad": "İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği", "konu": "İş sağlığı ve güvenliği"},
+    {"no": 23273, "tur": 7, "ad": "Tıbbi Atıkların Kontrolü Yönetmeliği", "konu": "Atık ve çevre"}
+  ],
+  "bakanlik": [
+    {"ad": "Genelgeler", "url": "https://shgm.saglik.gov.tr/TR-9982/genelgeler.html", "tur": "Genelge", "butun_sayfalar": true},
+    {"ad": "Yönergeler", "url": "https://shgm.saglik.gov.tr/TR-10004/yonergeler.html", "tur": "Yönerge", "butun_sayfalar": true},
+    {"ad": "Usul ve esaslar", "url": "https://shgm.saglik.gov.tr/TR-45981/usul-ve-esaslar.html", "tur": "Usul ve esaslar", "butun_sayfalar": true},
+    {"ad": "Rehberler", "url": "https://shgm.saglik.gov.tr/TR-45986/rehberler.html", "tur": "Rehber", "butun_sayfalar": true},
+    {"ad": "Duyurular", "url": "https://shgm.saglik.gov.tr/TR-9269/duyurular.html", "tur": "Duyuru", "butun_sayfalar": false}
+  ],
+  "duyuru_haric": ["sertifikalı eğitim", "yerleştirme", "dergi", "sınav", "atama", "kura", "makale"]
+}

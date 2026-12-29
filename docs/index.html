@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mevzuat Takip</title>
+<meta name="description" content="Sağlık mevzuatı değişiklikleri">
+<meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111816" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Mevzuat">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-180.png">
+<link rel="stylesheet" href="ortak.css">
+</head>
+<body>
+<header>
+<h1>Mevzuat Takip</h1>
+<p id="durum" role="status">Yükleniyor…</p>
+<input id="ara" type="search" placeholder="Başlıkta ara" aria-label="Başlıkta ara">
+<div id="konular" role="group" aria-label="Konu filtresi"></div>
+</header>
+<main>
+<div id="liste"></div>
+<details class="kaynak" id="kaynaklar" hidden><summary>Kaynakların durumu</summary><ul></ul></details>
+<footer>Kaynaklar: Resmî Gazete, Mevzuat Bilgi Sistemi, Sağlık Bakanlığı. Kayıtlar otomatik süzülür, gözden kaçan olabilir. Resmî mevzuat takibinin yerine geçmez.</footer>
+</main>
+<nav class="alt" aria-label="Bölümler"><a href="./" aria-current="page">Mevzuat</a><a href="plan.html">Yıllık plan</a></nav>
+<script>
+const $=s=>document.querySelector(s);
+const sade=s=>s.toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({'â':'a','î':'i','û':'u'}[c]));
+const tarihYaz=t=>new Date(t+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
+const el=(ad,sinif,yazi)=>{const e=document.createElement(ad);if(sinif)e.className=sinif;if(yazi!=null)e.textContent=yazi;return e};
+let veri=null,konu='',okunan=new Set();
+try{okunan=new Set(JSON.parse(localStorage.getItem('okunan')||'[]'))}catch{}
+const okunduYap=id=>{okunan.add(id);try{localStorage.setItem('okunan',JSON.stringify([...okunan]))}catch{}};
+
+function durumYaz(){
+  const p=$('#durum');p.className='';
+  if(!veri.sonKontrol){p.textContent='Henüz kontrol yapılmadı.';return}
+  const son=new Date(veri.sonKontrol),saat=(Date.now()-son)/36e5;
+  const zaman=son.toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const bugun=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
+  const g=veri.gunler[bugun],n=veri.kayitlar.filter(k=>k.tarih===bugun).length;
+  const hatali=Object.keys(veri.gunler).filter(t=>veri.gunler[t].durum==='hata').map(t=>new Date(t+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'}));
+  const bozuk=Object.values(veri.kaynaklar||{}).filter(x=>x.durum==='hata').length;
+  if(saat>26){p.className='uyari';p.textContent=`Son kontrol ${zaman}. Bir günden uzun süredir kontrol yapılmadı.`}
+  else if(hatali.length){p.className='uyari';p.textContent=`Kontrol edilemeyen gün var: ${hatali.join(', ')}. Son deneme ${zaman}.`}
+  else if(bozuk){p.className='uyari';p.textContent=`${bozuk} sayfa son denemede okunamadı. Ayrıntı en altta, “Kaynakların durumu”nda.`}
+  else if(g?.durum==='tamam')p.textContent=(n?`Bugün ${n} ilgili kayıt var.`:'Bugün ilgili kayıt yok.')+` Son kontrol ${zaman}.`;
+  else p.textContent=`Bugünkü sayı henüz görülmedi. Son kontrol ${zaman}.`;
+}
+
+function kart(k){
+  const d=el('details',okunan.has(k.id)?'okundu':'');d.id=k.id;
+  const s=el('summary'),u=el('span','ust');
+  const n=el('span','nokta');n.setAttribute('role','img');n.setAttribute('aria-label','Okunmadı');
+  u.append(n,el('span','',`${k.tur}, ${k.konular.join(', ')}. ${k.kaynak}`));
+  s.append(u,el('span','baslik',k.baslik));
+  const o=k.ozet||{};
+  const kisa=o.farklar?.length?'Değişen: '+[...new Set(o.farklar.map(f=>f.madde))].slice(0,5).join(', '):o.degisen?.length?`“${o.degisen[0].eski}” yerine “${o.degisen[0].yeni}”`:o.kaldirilan?.length?`Kaldırılan: ${o.kaldirilan[0]}`:'';
+  if(kisa)s.append(el('span','kisa',kisa));
+  d.append(s);
+  const ic=el('div','ic');
+  if(o.farklar?.length){let m='';for(const f of o.farklar){if(f.madde!==m){m=f.madde;ic.append(el('h3','',m))}
+    const l=el('dl','cift');l.append(el('dt','','Eski'),el('dd','e',f.eski||'Yoktu, yeni eklendi'),el('dt','','Yeni'),el('dd','y',f.yeni||'Metinden çıkarıldı'));ic.append(l)}
+    if(o.farkSayisi>o.farklar.length)ic.append(el('p','not',`${o.farkSayisi} farkın ilk ${o.farklar.length} tanesi gösteriliyor.`))}
+  if(o.degisen?.length){ic.append(el('h3','','Değişen ibareler'));
+    for(const c of o.degisen){const l=el('dl','cift');l.append(el('dt','','Eski'),el('dd','e',c.eski),el('dt','','Yeni'),el('dd','y',c.yeni));ic.append(l)}}
+  if(o.kaldirilan?.length){ic.append(el('h3','','Yürürlükten kaldırılan'));for(const x of o.kaldirilan)ic.append(el('p','',x))}
+  if(o.yururluk){ic.append(el('h3','','Yürürlük'),el('p','',o.yururluk))}
+  if(k.ozet&&!o.farklar)ic.append(el('p','not',`${o.madde?o.madde+' madde. ':''}Yalnızca kalıba uyan bilgiler çıkarıldı; tamamı için metne bakın.`));
+  if(k.not)ic.append(el('p','not',k.not));
+  const a=el('a','git','Kaynağı aç');a.href=k.url;a.target='_blank';a.rel='noopener';ic.append(a);
+  d.append(ic);
+  d.addEventListener('toggle',()=>{if(d.open){okunduYap(k.id);d.classList.add('okundu')}});
+  return d;
+}
+
+function ciz(){
+  const q=sade($('#ara').value.trim()),l=$('#liste');l.replaceChildren();
+  const sec=veri.kayitlar.filter(k=>(!konu||k.konular.includes(konu))&&(!q||sade(k.baslik).includes(q)));
+  let t='';
+  for(const k of sec){if(k.tarih!==t){t=k.tarih;l.append(el('h2','',tarihYaz(t)))}l.append(kart(k))}
+  if(!sec.length)l.append(el('p','bos',veri.kayitlar.length?'Bu aramaya uyan kayıt yok.':'Henüz kayıt yok.'));
+}
+function konuCiz(){
+  const ks=[...new Set(veri.kayitlar.flatMap(k=>k.konular))].sort((a,b)=>a.localeCompare(b,'tr'));
+  $('#konular').replaceChildren(...['',...ks].map(x=>{const b=el('button','',x||'Tümü');b.type='button';b.setAttribute('aria-pressed',x===konu);
+    b.onclick=()=>{konu=x;for(const y of $('#konular').children)y.setAttribute('aria-pressed',y===b);ciz()};return b}));
+}
+function kaynakCiz(){
+  const k=Object.entries(veri.kaynaklar||{}),d=$('#kaynaklar');d.hidden=!k.length;
+  d.querySelector('ul').replaceChildren(...k.map(([ad,x])=>el('li',x.durum==='hata'?'hata':'',`${ad}: ${x.durum==='hata'?'okunamadı':'tamam'}${x.son?', son başarılı okuma '+new Date(x.son).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):''}`)));
+}
+function hedefeGit(){const d=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+async function yukle(){
+  try{const r=await fetch('veri.json',{cache:'no-cache'});if(!r.ok)throw 0;veri=await r.json()}
+  catch{if(!veri){$('#durum').className='uyari';$('#durum').textContent='Kayıtlar yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.'}return}
+  durumYaz();konuCiz();ciz();kaynakCiz();hedefeGit();
+}
+$('#ara').addEventListener('input',()=>veri&&ciz());
+addEventListener('hashchange',hedefeGit);
+let sonYukleme=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-sonYukleme>6e5){sonYukleme=Date.now();yukle()}});
+yukle();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name: Mevzuat kontrolü
+on:
+  schedule:            # UTC. Türkiye saatiyle 07.23, 11.23 ve 20.23
+    - cron: "23 4 * * *"
+    - cron: "23 8 * * *"
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: "Yalnızca deneme bildirimi gönder"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: kontrol
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NTFY_KONU: ${{ secrets.NTFY_KONU }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testler
+        run: python -m unittest discover -s testler
+      - name: Deneme bildirimi
+        if: ${{ inputs.deneme }}
+        run: python kontrol.py --deneme
+      - name: Kontrol
+        if: ${{ !inputs.deneme }}
+        run: python kontrol.py
+      - name: Sonucu kaydet
+        if: ${{ !cancelled() && !inputs.deneme }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/veri.json metinler
+          [ -f gorulen.json ] && git add gorulen.json
+          git diff --cached --quiet || (git commit -m "Kontrol sonucu" && git pull --rebase && git push)

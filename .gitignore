@@ -1,0 +1,6 @@
+__pycache__/
+# Hastane içi belge ve onun dönüştürücüsü, herkese açık depoya konmaz
+kalite-plani*.json
+kalite-yedek*.json
+araclar/
+*.pdf
