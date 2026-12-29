@@ -42,11 +42,7 @@ Ayrıntı sayfası:
 - Resmî Gazete madde sayfası: `https://www.resmigazete.gov.tr/eskiler/YYYY/MM/YYYYMMDD-N.htm`
 - Ek dosyası örneği: `https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-2-1.pdf`. Görülen ek taranmış görüntüye benziyordu, OCR gerekebilir.
 - Claude'un web okuma aracı 29.12.2026'da siteye erişemedi (robots.txt okunamadı). Aynı sayfalar kullanıcının bilgisayarındaki tarayıcıda açıldı.
-- Sitenin GitHub Actions gibi yurt dışı sunuculardan açılıp açılmadığı **denenmedi**.
-
-## İlk adım: erişim denemesi
-
-Başka bir şey yazmadan önce, sitenin robots.txt dosyasını ve kullanım koşullarını kontrol et. İzin veriyorsa tek bir sayfayı GitHub Actions'tan indirmeyi dene. Engel varsa aşmaya çalışma; İlyas'a seçenekleri sun (kendi Mac'inde çalıştırma, izin verilen başka bir kaynak).
+- GitHub Actions'tan erişim çalışıyor (aşağıya bakın). İleride engellenirse aşmaya çalışma; İlyas'a seçenekleri sun.
 
 ## Başlangıç mimarisi (öneri, kesin karar değil)
 
@@ -79,6 +75,6 @@ Eski denetim yönetmeliği: `https://www.resmigazete.gov.tr/eskiler/2023/11/2023
 
 Aynı sayıdaki icra satışları yönetmeliği ve arabuluculuk tarifesi ilgisizdir, bildirim üretmemelidir.
 
-## Doğrulanmayı bekleyen
+## Doğrulananlar
 
-Üç sitenin GitHub Actions sunucularından açılıp açılmadığı denenmedi. İlk çalıştırmada bakılacak ilk şey budur.
+29.12.2026'daki ilk çalıştırmada üç kaynak da GitHub Actions'tan okundu (yaklaşık 9 dakika sürdü) ve 10 yönetmeliğin başlangıç metni `metinler/` içine alındı. Sıradaki: Pages ve `NTFY_KONU` ayarı, sonra deneme bildirimi.
