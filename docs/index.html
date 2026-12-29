@@ -58,7 +58,7 @@ function kart(k){
   u.append(n,el('span','',`${k.tur}, ${k.konular.join(', ')}. ${k.kaynak}`));
   s.append(u,el('span','baslik',k.baslik));
   const o=k.ozet||{};
-  const kisa=o.farklar?.length?'Değişen: '+[...new Set(o.farklar.map(f=>f.madde))].slice(0,5).join(', '):o.degisen?.length?`“${o.degisen[0].eski}” yerine “${o.degisen[0].yeni}”`:o.kaldirilan?.length?`Kaldırılan: ${o.kaldirilan[0]}`:'';
+  const kisa=o.farklar?.length?'Değişen: '+[...new Set(o.farklar.map(f=>f.madde))].slice(0,5).join(', '):o.degisen?.length?(d=>`“${d.eski}” yerine “${d.yeni}”`)(o.degisen.find(x=>/\d\/\d+\/\d{4}$/.test(x.yeni))||o.degisen[0]):o.kaldirilan?.length?`Kaldırılan: ${o.kaldirilan[0]}`:'';
   if(kisa)s.append(el('span','kisa',kisa));
   d.append(s);
   const ic=el('div','ic');

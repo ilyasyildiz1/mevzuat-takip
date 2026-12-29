@@ -237,7 +237,8 @@ def kayit_mesaji(k):
         satir.append("Değişen: " + ", ".join(maddeler[:6]) + (" ve diğerleri" if len(maddeler) > 6 else ""))
         satir.append("Eski ve yeni hâli uygulamada.")
     if o.get("degisen"):
-        d = o["degisen"][0]
+        # Tarih değişikliği varsa bildirimde onu öne al.
+        d = next((x for x in o["degisen"] if re.search(r"\d/\d+/\d{4}$", x["yeni"])), o["degisen"][0])
         satir.append(f"“{d['eski'][:80]}” yerine “{d['yeni'][:80]}”")
     if o.get("kaldirilan"):
         satir.append("Kaldırılan: " + o["kaldirilan"][0][:140])
