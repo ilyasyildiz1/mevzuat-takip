@@ -1,6 +1,6 @@
 {
  "ad": "Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelik",
- "alindi": "2026-12-29",
+ "alindi": "2026-12-30",
  "maddeler": {
   "MADDE 1": "MADDE 1- (1) Bu Yönetmeliğin amacı, uluslararası sağlık turizmi ve turistin sağlığı kapsamında sunulan sağlık hizmetleri ve aracılık hizmetlerinin asgari hizmet sunum standartlarının belirlenmesi, uluslararası sağlık turizmi hizmetlerinde faaliyet yürütecek sağlık kuruluşları ile aracı kuruluşların yetkilendirilmesi ve bu faaliyetlerin denetlenmesine ilişkin usul ve esasları düzenlemektir.",
   "MADDE 2": "MADDE 2- (1) Bu Yönetmelik, 31/5/2006 tarihli ve 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu ve milletlerarası ikili mütekabiliyet anlaşmaları kapsamına girmeyen, ancak; yurt dışından sağlık hizmeti almak amacıyla ülkemize gelenler ile turist olarak ülkemizde bulunduğu sırada sağlık hizmeti ihtiyacı ortaya çıkan kişiler ve bu kişilere sağlık hizmeti sunan kamu kurum ve kuruluşları, üniversiteler, özel sağlık kuruluşları ve aracı kuruluşları kapsar.\n(2) Aşağıdaki durumlar bu Yönetmelik kapsamında yer almaz:\na) Savaş, afet ve benzeri olağanüstü durumlarda, Cumhurbaşkanı kararı ile belirlenen ülkelerden, Türkiye’de bulundukları sürede sağlık hizmeti alan veya bu ülkelerden sivil toplum kuruluşları tarafından tedavi amacıyla getirilerek tedavi bedeli ödenen yabancı hasta ve yaralılar.\nb) Bakanlık, Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı veya Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı tarafından uygun görülen sivil toplum kuruluşları aracılığıyla Balkanlardan ve Türk Cumhuriyetlerinden ülkemize tedavi amaçlı getirilen hastalar.\nc) Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı tarafından getirilen hastalar.\nç) Türkiye Cumhuriyeti’nin imzalamış olduğu uluslararası anlaşma uyarınca sosyal güvenlik sözleşmeleri kapsamında sağlık yardımı alma hakkı olan ülke vatandaşları ile Türkiye Cumhuriyeti vatandaşlarını ve ülkemize sağlık alanında milletlerarası ikili işbirliği anlaşması kapsamında tedavi için gelenler.\nd) Ülkemizde öğrenim görmek için öğrenci ikamet izni alanlar ile bunların eğitimleri süresince bakmakla yükümlü oldukları yakınları için aile ikamet izni alanlar.\ne) Geçici koruma altındaki yabancılar, uluslararası koruma statüsü alanlar veya vatansız kişi statüsünde olanlar.\nf) 29/5/2009 tarihli ve 5901 sayılı Türk Vatandaşlığı Kanununun 28 inci ve 44 üncü maddesi kapsamında bulunanlar.\ng) Türk soylu olduğuna dair belge ibraz eden Türk soylu yabancılar.\nğ) Adli vaka kapsamında kolluk kuvvetlerince getirilerek acil sağlık hizmeti alan yabancılar.\n(3) İkinci fıkrada yer alan kişiler, kendi isteği ile uluslararası sağlık turizmi kapsamında ücret ödemeyi taahhüt etmesi durumunda bu Yönetmelik kapsamında uluslararası sağlık turizmi hizmeti alabilir.",
@@ -23,5 +23,28 @@
   "GEÇİCİ MADDE 2": "GEÇİCİ MADDE 2- (Ek:RG-29/12/2026-33475)\n(1) Bu maddenin yürürlüğe girdiği tarihte faaliyette bulunan aracı kuruluşların yetki belgeleri 1/1/2032 tarihine kadar geçerlidir. Bu süre sonunda 5 inci maddenin sekizinci fıkrası hükümlerine göre yetki belgesini yenilemeyen aracı kuruluşların mevcut yetki belgeleri başka bir işleme gerek olmaksızın iptal edilmiş sayılır.",
   "MADDE 18": "MADDE 18- (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer.",
   "MADDE 19": "MADDE 19- (1) Bu Yönetmelik hükümlerini Sağlık Bakanı yürütür.\nEkleri için tıklayınız.\nYönetmeliğin Yayımlandığı Resmî Gazete’nin\nTarihi\nSayısı\n26/4/2025\n32882\nYönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî\nGazetelerin\nTarihi\nSayısı\n1."
+ },
+ "basliklar": {
+  "MADDE 1": "Amaç",
+  "MADDE 2": "Kapsam",
+  "MADDE 3": "Dayanak",
+  "MADDE 4": "Tanımlar",
+  "MADDE 5": "Yetki belgesi",
+  "MADDE 6": "Hizmet standartları",
+  "MADDE 7": "Uluslararası sağlık turizmi birimi",
+  "MADDE 8": "Kayıt ve bildirim",
+  "MADDE 9": "Performans kriterleri ve değerlendirme",
+  "MADDE 10": "Turistin sağlığı kapsamındaki hizmetler",
+  "MADDE 11": "Fiyatlandırma",
+  "MADDE 12": "Fatura düzenlenmesi ve verilecek belgeler",
+  "MADDE 13": "Tanıtım ve bilgilendirme",
+  "MADDE 14": "Eğitim",
+  "MADDE 15": "Denetim",
+  "MADDE 16": "İdari yaptırım",
+  "MADDE 17": "Yürürlükten kaldırılan yönetmelik",
+  "GEÇİCİ MADDE 1": "Mevcut sağlık tesisi ve aracı kuruluşların uyumu",
+  "GEÇİCİ MADDE 2": "Yetki belgesi yenileme yükümlülüğüne uyum",
+  "MADDE 18": "Yürürlük",
+  "MADDE 19": "Yürütme"
  }
 }

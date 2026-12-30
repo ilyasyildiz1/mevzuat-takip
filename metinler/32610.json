@@ -1,6 +1,6 @@
 {
  "ad": "Kişisel Sağlık Verileri Hakkında Yönetmelik",
- "alindi": "2026-12-29",
+ "alindi": "2026-12-30",
  "maddeler": {
   "MADDE 1": "MADDE 1 – (1) Bu Yönetmeliğin amacı; 24/3/2016 tarihli ve 6698 sayılı Kişisel Verilerin Korunması Kanunu hükümleri kapsamında, Sağlık Bakanlığının merkez ve taşra teşkilatı birimleri ile bunlara bağlı olarak faaliyet göstermekte olan sağlık hizmeti sunucuları ile (Değişik ibare:RG-3/12/2025-33096) Sağlık Bakanlığına bağlı ve ilgili kuruluşlar tarafından yürütülen süreç ve uygulamalarda uyulacak usul ve esasları düzenlemektir.",
   "MADDE 2": "MADDE 2 – (1) Bu Yönetmelik, kişisel sağlık verisi işleyen özel hukuk gerçek ve tüzel kişileri ile kamu hukuku tüzel kişilerinin, Sağlık Bakanlığı tarafından yürütülmekte olan süreç ve uygulamalara ilişkin faaliyetlerini kapsar.",
@@ -28,5 +28,32 @@
   "MADDE 23": "MADDE 23 – (1) 20/10/2016 tarihli ve 29863 sayılı Resmî Gazete'de yayımlanan Kişisel Sağlık Verilerinin İşlenmesi ve Mahremiyetinin Sağlanması Hakkında Yönetmelik yürürlükten kaldırılmıştır.",
   "MADDE 24": "MADDE 24 – (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer.",
   "MADDE 25": "MADDE 25 – (1) Bu Yönetmelik hükümlerini Sağlık Bakanı yürütür.\nYönetmeliğin Yayımlandığı Resmî Gazete’nin\nTarihi\nSayısı\n21/6/2019\n30808\nYönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin\nTarihi\nSayısı\n1.\n3/12/2025\n33096\n2.\n4/7/2026\n33300\n[1] 4/7/2026 tarihli ve 33300 sayılı Resmî Gazete’de yayımlanan değişiklik ile bu bölüm başlığı “Kişisel Sağlık Verilerinin Gizlenmesi, Düzeltilmesi, İmha Edilmesi ve Aktarılması” iken metne işlendiği şekilde değiştirilmiştir."
+ },
+ "basliklar": {
+  "MADDE 1": "Amaç",
+  "MADDE 2": "Kapsam",
+  "MADDE 3": "Dayanak",
+  "MADDE 4": "Tanımlar",
+  "MADDE 5": "Genel ilke ve esaslar",
+  "MADDE 6": "Sağlık personelinin verilere erişimi",
+  "MADDE 7": "Bakanlık birimlerinin verilere erişimi",
+  "MADDE 8": "Çocukların sağlık verilerine erişim",
+  "MADDE 10": "Sağlık verilerine avukatların erişimi",
+  "MADDE 11": "Ölünün sağlık verilerine erişim",
+  "MADDE 12": "Kişisel sağlık verilerinin gizlenmesi",
+  "MADDE 13": "Kişisel sağlık verilerinin düzeltilmesi",
+  "MADDE 13/A": "Kişisel sağlık verilerinin yeniden değerlendirilmesi",
+  "MADDE 14": "Kişisel sağlık verilerinin imha edilmesi",
+  "MADDE 15": "Kişisel sağlık verilerinin aktarılması",
+  "MADDE 16": "Bilimsel amaçlarla işleme",
+  "MADDE 17": "Açık sağlık verisi",
+  "MADDE 18": "Veri güvenliğine ilişkin yükümlülükler",
+  "MADDE 19": "Bilgi güvenliği",
+  "MADDE 20": "Yeterli önlemler",
+  "MADDE 21": "Yaptırım",
+  "MADDE 22": "Hüküm bulunmayan hâller",
+  "MADDE 23": "Yürürlükten kaldırılan yönetmelik",
+  "MADDE 24": "Yürürlük",
+  "MADDE 25": "Yürütme"
  }
 }

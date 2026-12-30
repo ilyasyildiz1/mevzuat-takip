@@ -1,6 +1,6 @@
 {
  "ad": "İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği",
- "alindi": "2026-12-29",
+ "alindi": "2026-12-30",
  "maddeler": {
   "MADDE 1": "MADDE 1 – (1) Bu Yönetmeliğin amacı, işyerlerinde iş sağlığı ve güvenliği yönünden yapılacak risk değerlendirmesinin usul ve esaslarını düzenlemektir.",
   "MADDE 2": "MADDE 2 – (1) Bu Yönetmelik, 20/6/2012 tarihli ve 6331 sayılı İş Sağlığı ve Güvenliği Kanunu kapsamındaki işyerlerini kapsar.",
@@ -22,5 +22,27 @@
   "GEÇİCİ MADDE 1": "GEÇİCİ MADDE 1 – (1) 6 ncı madde uyarınca oluşturulacak risk değerlendirmesi ekibinde, mezkûr maddenin birinci fıkrasının (b) bendinde sayılanların bulundurulma zorunluluğu Kanunun 38 inci maddesinde belirtilen sürelere uygun olarak aranır.",
   "MADDE 18": "MADDE 18 – (1) Bu Yönetmelik 30/12/2012 tarihinde yürürlüğe girer.",
   "MADDE 19": "MADDE 19 – (1) Bu Yönetmelik hükümlerini Çalışma ve Sosyal Güvenlik Bakanı yürütür."
+ },
+ "basliklar": {
+  "MADDE 1": "Amaç",
+  "MADDE 2": "Kapsam",
+  "MADDE 3": "Dayanak",
+  "MADDE 4": "Tanımlar",
+  "MADDE 5": "İşveren yükümlülüğü",
+  "MADDE 6": "Risk değerlendirmesi ekibi",
+  "MADDE 7": "Risk değerlendirmesi",
+  "MADDE 8": "Tehlikelerin tanımlanması",
+  "MADDE 9": "Risklerin belirlenmesi ve analizi",
+  "MADDE 10": "Risk kontrol adımları",
+  "MADDE 11": "Dokümantasyon",
+  "MADDE 12": "Risk değerlendirmesinin yenilenmesi",
+  "MADDE 13": "Büyük kaza önleme politika belgesi veya güvenlik raporu hazırlanması gereken işyerlerinde risk değerlendirmesi",
+  "MADDE 14": "Birden fazla işveren olması durumunda risk değerlendirmesi çalışmaları",
+  "MADDE 15": "Asıl işveren ve alt işveren ilişkisinin bulunduğu işyerlerinde risk değerlendirmesi",
+  "MADDE 16": "Çalışanların bilgilendirilmesi",
+  "MADDE 17": "Risk değerlendirmesi rehberleri",
+  "GEÇİCİ MADDE 1": "Geçiş hükmü",
+  "MADDE 18": "Yürürlük",
+  "MADDE 19": "Yürütme"
  }
 }

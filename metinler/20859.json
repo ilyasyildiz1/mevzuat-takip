@@ -1,6 +1,6 @@
 {
  "ad": "Sağlıkta Kalitenin Geliştirilmesi ve Değerlendirilmesine Dair Yönetmelik",
- "alindi": "2026-12-29",
+ "alindi": "2026-12-30",
  "maddeler": {
   "MADDE 1": "MADDE 1 – (Değişik:RG-26/5/2023-32202)\n(1) Bu Yönetmeliğin amacı, Türkiye Sağlıkta Kalite Sistemi kapsamında sağlık kurum ve kuruluşlarında kaliteli hizmet sunumunun sağlanmasına yönelik hasta güvenliği, çalışan güvenliği, hasta memnuniyeti ve çalışan memnuniyetini esas alan sağlıkta kalite standartları ile bu standartların uygulanmasına ilişkin usul ve esasları düzenlemektir.",
   "MADDE 2": "MADDE 2 – (1) Bu Yönetmelik; teşhis, tedavi ve rehabilitasyon hizmeti ile koruyucu sağlık hizmeti sunan kamu ve özel tüm sağlık kurum ve kuruluşlarını kapsar.",
@@ -11,5 +11,16 @@
   "MADDE 7": "MADDE 7 – (1) 6/8/2013 tarihli ve 28730 sayılı Resmî Gazete’de yayımlanan Sağlık Hizmeti Kalitesinin Geliştirilmesi ve Değerlendirilmesine Dair Yönetmelik yürürlükten kaldırılmıştır.",
   "MADDE 8": "MADDE 8 – (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer.",
   "MADDE 9": "MADDE 9 – (1) Bu Yönetmelik hükümlerini Sağlık Bakanı yürütür.\nYönetmeliğin Yayımlandığı Resmî Gazete’nin\nTarihi\nSayısı\n27/6/2015\n29399\nYönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin\nTarihi\nSayısı\n1."
+ },
+ "basliklar": {
+  "MADDE 1": "Amaç",
+  "MADDE 2": "Kapsam",
+  "MADDE 3": "Dayanak",
+  "MADDE 4": "Tanımlar ve kısaltmalar",
+  "MADDE 5": "Sağlıkta kalite standartlarının uygulanması",
+  "MADDE 6": "Değerlendirme",
+  "MADDE 7": "Yürürlükten kaldırılan yönetmelik",
+  "MADDE 8": "Yürürlük",
+  "MADDE 9": "Yürütme"
  }
 }
