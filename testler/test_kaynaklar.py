@@ -42,11 +42,11 @@ class Mevzuat(unittest.TestCase):
         self.assertIsNone(self.al(metin()))
         self.assertIsNone(self.al(metin()))
         r = self.al(metin("1/7/2028", "<p>(4) (Ek:RG-29/12/2026-33475) Yeni fıkra.</p>"))
-        f = r["ozet"]["farklar"]
-        self.assertEqual({x["madde"] for x in f}, {"GEÇİCİ MADDE 1"})
+        f = r["ozet"]["maddeler"]
+        self.assertEqual({x["madde"] for x in f}, {"Geçici Madde 1"})
         self.assertIn("31/12/2026", f[0]["eski"])
         self.assertIn("1/7/2028", f[0]["yeni"])
-        self.assertIn("Yeni fıkra", " ".join(x["yeni"] for x in f))
+        self.assertIn("Yeni fıkra", " ".join(x["yeni"] or "" for x in f))
         self.assertIsNone(self.al(metin("1/7/2028", "<p>(4) (Ek:RG-29/12/2026-33475) Yeni fıkra.</p>")))
 
     def test_madde_basligi_onceki_maddeye_karismaz(self):

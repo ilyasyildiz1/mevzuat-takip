@@ -23,7 +23,7 @@ def sayfa(*maddeler, ek=""):
 DENETIM = ("20261229-2.htm", "Sağlık Hizmetlerinin Denetimine İlişkin Usul ve Esaslar Hakkında Yönetmelik")
 TURIZM = ("20261229-3.htm", "Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik")
 ICRA = ("20261229-1.htm", "İcra ve İflâs Kanunu Uyarınca Elektronik Ortamda Yapılacak Satışların Usulü Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik")
-M_TURIZM = """<p>Sağlık Bakanlığından:</p><p>MADDE 10- Aynı Yönetmeliğin geçici 1 inci maddesinin üçüncü fıkrasında yer alan “31/12/2026” ibaresi “1/7/2028” şeklinde değiştirilmiş ve aynı maddeye aşağıdaki fıkralar eklenmiştir.</p><p>MADDE 13- Bu Yönetmelik yayımı tarihinde yürürlüğe girer.</p><p>MADDE 14- Bu Yönetmelik hükümlerini Sağlık Bakanı yürütür.</p>"""
+M_TURIZM = """<p>Sağlık Bakanlığından:</p><p>MADDE 1- Aynı Yönetmeliğin geçici 1 inci maddesinin üçüncü fıkrasında yer alan “31/12/2026” ibaresi “1/7/2028” şeklinde değiştirilmiş ve aynı maddeye aşağıdaki fıkralar eklenmiştir.</p><p>MADDE 2- Bu Yönetmelik yayımı tarihinde yürürlüğe girer.</p><p>MADDE 3- Bu Yönetmelik hükümlerini Sağlık Bakanı yürütür.</p>"""
 M_DENETIM = """<p>Sağlık Bakanlığından:</p><p>MADDE 40- (1) 17/11/2023 tarihli ve 32372 sayılı Resmî Gazete’de yayımlanan Özel Sağlık Tesislerinin Denetimi Hakkında Yönetmelik yürürlükten kaldırılmıştır.</p><p>MADDE 41- (1) Bu Yönetmelik 1/1/2027 tarihinde yürürlüğe girer.</p><p>MADDE 42- (1) Yürütme</p>"""
 
 
@@ -52,13 +52,13 @@ class Suzme(unittest.TestCase):
 
 class Ozet(unittest.TestCase):
     def test_degisen_tarih(self):
-        o = k.ozetle(k.metne_cevir(M_TURIZM))
-        self.assertEqual(o["degisen"], [{"eski": "31/12/2026", "yeni": "1/7/2028"}])
+        o = k.ozetle(k.metne_cevir(M_TURIZM), TURIZM[1])
+        self.assertEqual([(m["madde"], m["tur"]) for m in o["maddeler"]], [("Geçici Madde 1", "ifade")])
+        self.assertEqual(o["maddeler"][0]["anlatim"], "Bu maddenin üçüncü fıkrasında “31/12/2026” yazıyordu. Artık “1/7/2028” yazıyor.")
         self.assertEqual(o["yururluk"], "Bu Yönetmelik yayımı tarihinde yürürlüğe girer.")
-        self.assertEqual(o["madde"], 14)
 
     def test_kaldirilan(self):
-        o = k.ozetle(k.metne_cevir(M_DENETIM))
+        o = k.ozetle(k.metne_cevir(M_DENETIM), DENETIM[1])
         self.assertEqual(o["kaldirilan"], ["Özel Sağlık Tesislerinin Denetimi Hakkında Yönetmelik"])
         self.assertEqual(o["yururluk"], "Bu Yönetmelik 1/1/2027 tarihinde yürürlüğe girer.")
 

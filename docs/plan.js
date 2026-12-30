@@ -101,7 +101,7 @@ function ayCiz(l){
   }
   const tarihsiz=secili().filter(f=>!f.aylar.length&&!yuvalar(f).length);
   if(tarihsiz.length){l.append(el('h2','','Merkez planda ayı olmayanlar'));
-    for(const f of tarihsiz){const d=el('div','is'),a=el('button','ac');a.type='button';a.style.paddingLeft='14px';a.append(el('b','',(f.kod?f.kod+' ':'')+f.ad),el('span','',[f.siklik,f.planNotu].filter(Boolean).join('. ')||'Tarih vermek için dokunun'));a.onclick=()=>yeniIs(f,ay);d.append(a);l.append(d)}}
+    for(const f of tarihsiz){const d=el('div','is'),a=el('button','ac');a.type='button';a.append(el('b','',(f.kod?f.kod+' ':'')+f.ad),el('span','',[f.siklik,f.planNotu].filter(Boolean).join('. ')||'Tarih vermek için dokunun'));a.onclick=()=>yeniIs(f,ay);d.append(a);l.append(d)}}
 }
 function yilCiz(l){
   let b='';

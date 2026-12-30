@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mevzuat Takip</title>
 <meta name="description" content="Sağlık mevzuatı değişiklikleri">
-<meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111816" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<script src="tema.js"></script>
 <meta name="apple-mobile-web-app-title" content="Mevzuat">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikon-180.png">
@@ -15,7 +15,7 @@
 </head>
 <body>
 <header>
-<h1>Mevzuat Takip</h1>
+<div class="satir"><h1>Mevzuat Takip</h1><button type="button" class="tema"></button></div>
 <p id="durum" role="status">Yükleniyor…</p>
 <input id="ara" type="search" placeholder="Başlıkta ara" aria-label="Başlıkta ara">
 <div id="konular" role="group" aria-label="Konu filtresi"></div>
@@ -51,6 +51,41 @@ function durumYaz(){
   else p.textContent=`Bugünkü sayı henüz görülmedi. Son kontrol ${zaman}.`;
 }
 
+// Eski ve yeni metinde değişen sözcükleri işaretler. Metin tümden değişmişse işaretlemez.
+function farkYaz(eski,yeni){
+  const a=eski.split(/(\s+)/),b=yeni.split(/(\s+)/),n=a.length,m=b.length;
+  if(n*m>4e6)return null;
+  const w=m+1,t=new Uint16Array((n+1)*w);
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i*w+j]=a[i]===b[j]?t[(i+1)*w+j+1]+1:Math.max(t[(i+1)*w+j],t[i*w+j+1]);
+  // Boşluklar da eşleştiği için ölçü yalnızca sözcüklerden alınır.
+  const kume=new Set(b.filter(x=>x.trim())),soz=a.filter(x=>x.trim());
+  if(soz.filter(x=>kume.has(x)).length<soz.length*.5)return null;
+  const x=el('span'),y=el('span'),koy=(p,s,d)=>{const e=p.lastChild,ad=d?'MARK':'SPAN';if(e?.tagName===ad)e.textContent+=s;else p.append(el(ad,'',s))};
+  let i=0,j=0;
+  while(i<n||j<m){
+    if(i<n&&j<m&&a[i]===b[j]){koy(x,a[i++],0);koy(y,b[j++],0)}
+    else if(j>=m||(i<n&&t[(i+1)*w+j]>=t[i*w+j+1])){koy(x,a[i],!!a[i].trim());i++}
+    else{koy(y,b[j],!!b[j].trim());j++}
+  }
+  return [x,y];
+}
+function metinKutusu(sinif,etiket,icerik){
+  const d=el('div','kutucuk '+sinif);d.append(el('h4','',etiket));
+  const p=el('p');p.append(icerik);d.append(p);
+  if(p.textContent.length>700){p.className='kisik';const b=el('button','devam','Tamamını göster');b.type='button';
+    b.onclick=()=>{const k=p.classList.toggle('kisik');b.textContent=k?'Tamamını göster':'Kısalt'};d.append(b)}
+  return d;
+}
+function maddeKutusu(m){
+  const s=el('section','madde'),h=el('h3','',m.madde==='Genel'?'Ekler ve diğer':m.madde);
+  if(m.baslik)h.append(el('small','',m.baslik));
+  s.append(h,el('p','',m.anlatim));
+  const f=m.eski&&m.yeni?farkYaz(m.eski,m.yeni):null;
+  if(m.eski)s.append(metinKutusu('onceki','Önceden şöyleydi',f?f[0]:m.eski));
+  else if(m.tur==='degisti'||m.tur==='kaldirildi')s.append(el('p','not','Önceki metnin kopyası elimizde yok.'));
+  if(m.yeni)s.append(metinKutusu('simdi',m.tur==='eklendi'?'Eklenen metin':'Şimdi şöyle',f?f[1]:m.yeni));
+  return s;
+}
 function kart(k){
   const d=el('details',okunan.has(k.id)?'okundu':'');d.id=k.id;
   const s=el('summary'),u=el('span','ust');
@@ -58,22 +93,23 @@ function kart(k){
   u.append(n,el('span','',`${k.tur}, ${k.konular.join(', ')}. ${k.kaynak}`));
   s.append(u,el('span','baslik',k.baslik));
   const o=k.ozet||{};
-  const kisa=o.farklar?.length?'Değişen: '+[...new Set(o.farklar.map(f=>f.madde))].slice(0,5).join(', '):o.degisen?.length?(d=>`“${d.eski}” yerine “${d.yeni}”`)(o.degisen.find(x=>/\d\/\d+\/\d{4}$/.test(x.yeni))||o.degisen[0]):o.kaldirilan?.length?`Kaldırılan: ${o.kaldirilan[0]}`:'';
-  if(kisa)s.append(el('span','kisa',kisa));
+  if(o.cumle)s.append(el('span','kisa',o.cumle));
   d.append(s);
-  const ic=el('div','ic');
-  if(o.farklar?.length){let m='';for(const f of o.farklar){if(f.madde!==m){m=f.madde;ic.append(el('h3','',m))}
-    const l=el('dl','cift');l.append(el('dt','','Eski'),el('dd','e',f.eski||'Yoktu, yeni eklendi'),el('dt','','Yeni'),el('dd','y',f.yeni||'Metinden çıkarıldı'));ic.append(l)}
-    if(o.farkSayisi>o.farklar.length)ic.append(el('p','not',`${o.farkSayisi} farkın ilk ${o.farklar.length} tanesi gösteriliyor.`))}
-  if(o.degisen?.length){ic.append(el('h3','','Değişen ibareler'));
-    for(const c of o.degisen){const l=el('dl','cift');l.append(el('dt','','Eski'),el('dd','e',c.eski),el('dt','','Yeni'),el('dd','y',c.yeni));ic.append(l)}}
-  if(o.kaldirilan?.length){ic.append(el('h3','','Yürürlükten kaldırılan'));for(const x of o.kaldirilan)ic.append(el('p','',x))}
-  if(o.yururluk){ic.append(el('h3','','Yürürlük'),el('p','',o.yururluk))}
-  if(k.ozet&&!o.farklar)ic.append(el('p','not',`${o.madde?o.madde+' madde. ':''}Yalnızca kalıba uyan bilgiler çıkarıldı; tamamı için metne bakın.`));
-  if(k.not)ic.append(el('p','not',k.not));
-  const a=el('a','git','Kaynağı aç');a.href=k.url;a.target='_blank';a.rel='noopener';ic.append(a);
-  d.append(ic);
-  d.addEventListener('toggle',()=>{if(d.open){okunduYap(k.id);d.classList.add('okundu')}});
+  // Ayrıntı ancak açılınca çizilir; uzun metinler listeyi yavaşlatmasın.
+  const doldur=()=>{
+    if(d.children.length>1)return;
+    const ic=el('div','ic');
+    if(o.yururluk)ic.append(el('p','',o.yururluk));
+    for(const x of o.kaldirilan||[])ic.append(el('p','',`Bununla kaldırılan: ${x}.`));
+    for(const m of o.maddeler||[])ic.append(maddeKutusu(m));
+    if(o.toplam>(o.maddeler||[]).length)ic.append(el('p','not',`${o.toplam} farkın ilk ${o.maddeler.length} tanesi gösteriliyor.`));
+    if(o.konulari?.length){ic.append(el('h3','','Neleri düzenliyor?'));const l=el('ul');for(const x of o.konulari)l.append(el('li','',x));ic.append(l)}
+    if(k.ozet)ic.append(el('p','not','Bu açıklama resmî metinden otomatik çıkarıldı. Uygulamadan önce resmî metne bakın.'));
+    if(k.not)ic.append(el('p','not',k.not));
+    const a=el('a','git','Resmî metni aç');a.href=k.url;a.target='_blank';a.rel='noopener';ic.append(a);
+    d.append(ic);
+  };
+  d.addEventListener('toggle',()=>{if(d.open){doldur();okunduYap(k.id);d.classList.add('okundu')}});
   return d;
 }
 

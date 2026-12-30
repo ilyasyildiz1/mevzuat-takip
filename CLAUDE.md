@@ -14,6 +14,8 @@ Kullanıcı: İlyas. Mac ve iPhone kullanıyor.
 - Önce ücretsiz sürüm: yapay zekâ özeti yok. Bildirim ntfy ile.
 - Kaynaklar: Resmî Gazete, Mevzuat Bilgi Sistemi, Sağlık Bakanlığı.
 - Uygulamaya kalite yıllık planı da eklenecek, bölüm bölüm. İlki Tatbikatlar: merkez plandan ay seçimi, yapılanı onaylama ekranı, planlama ekranı. 2026 planı işlendi (`docs/plan.html`, `docs/plan.js`). 2027 planı yayımlanınca İlyas verecek; o zamana kadar 2027, 2026 aylarından üretilmiş taslaktır.
+- Tasarım: ajanda tarzı (`docs/ortak.css`), açık mod varsayılan, gece modu düğmeyle (`docs/tema.js`).
+- Mevzuat değişikliği madde madde, düz cümleyle anlatılır: önceden ne diyordu, şimdi ne diyor (`aciklama.py`). Tanınmayan değişiklik atlanmaz, resmî cümlesi gösterilir.
 - Yıllık plan hastane içi belgedir; herkese açık depoya konmaz.
 
 Kurulum ve güncel yapı README.md içindedir. Aşağıdaki mimari notları ilk taslaktır; kodla çelişirse kod geçerlidir.

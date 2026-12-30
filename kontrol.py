@@ -18,6 +18,7 @@ from urllib.parse import parse_qs, urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 import kaynaklar
+from aciklama import acikla, ozet_cumlesi
 from ortak import YanlisSayfa, metne_cevir, sade
 
 KOK = Path(__file__).resolve().parent
@@ -139,25 +140,39 @@ def tur_bul(baslik):
     return "Yayım"
 
 
-def ozetle(metin):
-    """Resmî metinden kalıba uyan bilgileri aynen çıkarır; yorum üretmez."""
+def onceki_metin(baslik, gun, izlenen, klasor):
+    """Değiştirilen yönetmeliğin, değişiklikten önce saklanmış maddeleri ve başlıkları."""
+    for m in (izlenen or {}).get("mevzuat", []):
+        dosya = klasor / f"{m['no']}.json"
+        if sade(baslik).startswith(sade(m["ad"])) and dosya.exists():
+            maddeler, basliklar = kaynaklar.kopya_oku(dosya)
+            # Kopya bu değişikliği zaten içeriyorsa "önceki" metin sayılmaz.
+            if any(f"RG-{gun.day}/{gun.month}/{gun.year}" in x for x in maddeler.values()):
+                return None, basliklar
+            return maddeler, basliklar
+    return None, None
+
+
+def ozetle(metin, baslik="", eski=None, basliklar=None):
+    """Resmî metinden kalıba uyan bilgileri çıkarır; yorum üretmez."""
     duz = " ".join(metin.split())
-    ciftler = re.findall(
-        r"“([^“”]{1,300})” ibaresi(?: ise)? “([^“”]{1,300})” (?:şeklinde|olarak) değiştiril", duz)
     kaldirilan = re.findall(
         r"Resm[îi] Gazete[’'](?:de|nin)[^.“”]{0,60}?yayımlanan ([^.;“”]{5,250}?) yürürlükten kaldırılmıştır", duz)
     yururluk = re.search(
-        r"(Bu (?:Yönetmelik|Tebliğ|Karar|Kanun|Genelge)[^.]{0,200}?yürürlüğe girer\.)", duz)
-    numaralar = [int(n) for n in re.findall(r"(?m)^MADDE (\d+)", metin)]
-    return {
-        "degisen": [{"eski": a.strip(), "yeni": b.strip()} for a, b in ciftler][:12],
-        "kaldirilan": list(dict.fromkeys(x.strip() for x in kaldirilan))[:5],
-        "yururluk": yururluk.group(1) if yururluk else None,
-        "madde": max(numaralar) if numaralar else None,
-    }
+        r"(Bu (?:Yönetmelik|Tebliğ|Karar|Kanun|Genelge)[^.“”]{0,200}?yürürlüğe girer\.)", duz)
+    o = {"kaldirilan": list(dict.fromkeys(x.strip() for x in kaldirilan))[:5],
+         "yururluk": yururluk.group(1) if yururluk else None}
+    if tur_bul(baslik) == "Değişiklik":
+        o["maddeler"] = acikla(metin, eski, basliklar)
+        o["cumle"] = ozet_cumlesi(o["maddeler"])
+    else:
+        maddeler, adlar = kaynaklar.bol(metin)
+        o["cumle"] = f"Yeni düzenleme, {len(maddeler)} madde." if maddeler else ""
+        o["konulari"] = list(dict.fromkeys(adlar.values()))[:80]
+    return o
 
 
-def gunu_isle(gun, ayar, bilinen, oku=indir):
+def gunu_isle(gun, ayar, bilinen, oku=indir, izlenen=None, klasor=METINLER):
     """Bir günün ilgili kayıtları. Sayı henüz yayımlanmadıysa None."""
     sonuc = fihrist_oku(oku(f"{SITE}/{gun:%d.%m.%Y}"), gun)
     if sonuc is None:
@@ -195,7 +210,7 @@ def gunu_isle(gun, ayar, bilinen, oku=indir):
         yeni.append({
             "id": kimlik, "tarih": gun.isoformat(), "kaynak": "Resmî Gazete", "bolum": bolum, "baslik": baslik,
             "url": url, "tur": tur_bul(baslik), "konular": konular,
-            "ozet": ozetle(metin) if metin else None, "not": sorun, "bildirildi": False,
+            "ozet": ozetle(metin, baslik, *onceki_metin(baslik, gun, izlenen, klasor)) if metin else None, "not": sorun, "bildirildi": False,
         })
     return yeni
 
@@ -232,14 +247,13 @@ def bildir(baslik, mesaj, tikla=None):
 def kayit_mesaji(k):
     satir = [k["baslik"]]
     o = k.get("ozet") or {}
-    if o.get("farklar"):
-        maddeler = list(dict.fromkeys(f["madde"] for f in o["farklar"]))
-        satir.append("Değişen: " + ", ".join(maddeler[:6]) + (" ve diğerleri" if len(maddeler) > 6 else ""))
-        satir.append("Eski ve yeni hâli uygulamada.")
-    if o.get("degisen"):
-        # Tarih değişikliği varsa bildirimde onu öne al.
-        d = next((x for x in o["degisen"] if re.search(r"\d/\d+/\d{4}$", x["yeni"])), o["degisen"][0])
-        satir.append(f"“{d['eski'][:80]}” yerine “{d['yeni'][:80]}”")
+    if o.get("cumle"):
+        satir.append(o["cumle"])
+    # Tarih içeren ifade değişikliği varsa bildirimde onu öne al.
+    ifadeler = [m for m in o.get("maddeler") or [] if m["tur"] == "ifade"]
+    if ifadeler:
+        m = next((x for x in ifadeler if re.search(r"\d/\d+/\d{4}”", x["anlatim"])), ifadeler[0])
+        satir.append(f"{m['madde']}: {m['anlatim'][:260]}")
     if o.get("kaldirilan"):
         satir.append("Kaldırılan: " + o["kaldirilan"][0][:140])
     if o.get("yururluk"):
@@ -275,6 +289,10 @@ def diger_kaynaklar(simdi, veri, ayar, izlenen, gorulen, klasor, oku):
                 ayni = sum(k["id"].startswith(kayit["id"]) for k in veri["kayitlar"])
                 if ayni:
                     kayit["id"] += f"-{ayni + 1}"
+                # Resmî Gazete kaydı zaten bildirildiyse aynı değişiklik için ikinci kez bildirme.
+                yakin = (bugun - dt.timedelta(days=10)).isoformat()
+                kayit["bildirildi"] = any(k["kaynak"] == "Resmî Gazete" and k["tarih"] >= yakin and k.get("ozet")
+                                          and sade(k["baslik"]).startswith(sade(m["ad"])) for k in veri["kayitlar"])
                 veri["kayitlar"].append(kayit)
             if kaydet:
                 kaydet()
@@ -308,7 +326,7 @@ def calistir(simdi, veri, ayar, oku=indir, gonder=bildir, izlenen=None, gorulen=
     gun = bas
     while gun <= bugun:
         try:
-            yeni = gunu_isle(gun, ayar, bilinen, oku)
+            yeni = gunu_isle(gun, ayar, bilinen, oku, izlenen, klasor)
             if yeni is None:
                 durum = {"durum": "yayımlanmadı"}
             else:

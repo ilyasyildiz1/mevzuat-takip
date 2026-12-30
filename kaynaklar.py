@@ -11,16 +11,18 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
+from aciklama import goster, ozet_cumlesi
 from ortak import YanlisSayfa, metne_cevir, sade
 
-MADDE = re.compile(r"^((?:EK |GEÇİCİ )?MADDE \d+(?:/[A-ZÇĞİÖŞÜ])?)\s*[-–—]", re.I)
-EN_UZUN = 1500
+MADDE = re.compile(r"^((?:EK |GE[ÇC][İi]C[İi] )?MADDE \d+(?:/[A-ZÇĞİÖŞÜ])?)\s*[-–—]", re.I)
+EN_UZUN = 6000
 
 
 # ---------- Mevzuat Bilgi Sistemi ----------
 
-def maddelere_bol(metin):
-    maddeler, ad = {}, None
+def bol(metin):
+    """({madde adı: metin}, {madde adı: başlık})"""
+    maddeler, basliklar, ad, onceki = {}, {}, None, ""
     for satir in metin.split("\n"):
         m = MADDE.match(satir)
         if m:
@@ -29,13 +31,30 @@ def maddelere_bol(metin):
             while ad in maddeler:
                 ad, n = f"{taban} ({n})", n + 1
             maddeler[ad] = []
+            if _baslik_mi(onceki):
+                basliklar[ad] = onceki
         if ad:
             maddeler[ad].append(satir)
+        onceki = satir
     # Sonraki maddenin başlığı bu maddenin sonuna düşer; onu ayıkla.
     for satirlar in maddeler.values():
-        while len(satirlar) > 1 and len(satirlar[-1]) < 150 and not re.search(r"[.;:,”)]$|^\(|^[a-zçğıöşü]{1,2}\)", satirlar[-1]):
+        while len(satirlar) > 1 and _baslik_mi(satirlar[-1]):
             satirlar.pop()
-    return {a: "\n".join(s) for a, s in maddeler.items()}
+    return {a: "\n".join(s) for a, s in maddeler.items()}, basliklar
+
+
+def _baslik_mi(s):
+    return bool(s) and len(s) < 150 and not re.search(r"[.;:,”)]$|^\(|^[a-zçğıöşü]{1,2}\)", s)
+
+
+def maddelere_bol(metin):
+    return bol(metin)[0]
+
+
+def kopya_oku(dosya):
+    """Saklanan metin. Bölme kuralı sonradan değişmiş olabilir, bu yüzden yeniden bölünür."""
+    v = json.loads(dosya.read_text("utf-8"))
+    return maddelere_bol("\n".join(v["maddeler"].values())), v.get("basliklar")
 
 
 def _kisalt(satirlar):
@@ -52,36 +71,51 @@ def karsilastir(eski, yeni):
         x, y = a.split("\n") if a else [], b.split("\n") if b else []
         for islem, i1, i2, j1, j2 in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
             if islem != "equal":
-                farklar.append({"madde": ad, "eski": _kisalt(x[i1:i2]), "yeni": _kisalt(y[j1:j2])})
+                farklar.append({"madde": ad, "eski": _kisalt(x[i1:i2]), "yeni": _kisalt(y[j1:j2]),
+                                "butun": not a or not b})
     return farklar
+
+
+def farki_anlat(f, baslik):
+    if not f["eski"]:
+        tur, anlatim = "eklendi", ("Bu madde yeni eklendi. Yönetmelikte önceden böyle bir madde yoktu." if f["butun"]
+                                   else "Bu maddeye yeni bir bölüm eklendi. Önceden böyle bir hüküm yoktu.")
+    elif not f["yeni"]:
+        tur, anlatim = "kaldirildi", ("Bu madde kaldırıldı, artık geçerli değil." if f["butun"]
+                                      else "Bu maddenin aşağıdaki bölümü çıkarıldı.")
+    else:
+        tur, anlatim = "degisti", "Bu maddenin aşağıdaki bölümü değişti."
+    return {"madde": goster(f["madde"]), "baslik": baslik, "tur": tur, "anlatim": anlatim,
+            "eski": f["eski"] or None, "yeni": f["yeni"] or None}
 
 
 def mevzuat_kontrol(m, klasor, oku, bugun):
     """Değişiklik varsa (kayıt, kaydet) döndürür; yoksa (None, kaydet)."""
     q = f"MevzuatNo={m['no']}&MevzuatTur={m['tur']}&MevzuatTertip=5"
     metin = metne_cevir(oku(f"https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?{q}"))
-    yeni = maddelere_bol(metin)
+    yeni, basliklar = bol(metin)
     # Yanlış numarada site hata vermez, genel sayfasını gösterir.
     if sade(m["ad"]) not in sade(metin[:1500]) or len(yeni) < 3:
         raise YanlisSayfa(f"{m['ad']}: beklenen metin gelmedi")
     dosya = klasor / f"{m['no']}.json"
 
     def kaydet():
-        dosya.write_text(json.dumps({"ad": m["ad"], "alindi": bugun.isoformat(), "maddeler": yeni},
+        dosya.write_text(json.dumps({"ad": m["ad"], "alindi": bugun.isoformat(), "maddeler": yeni, "basliklar": basliklar},
                                     ensure_ascii=False, indent=1) + "\n", "utf-8")
     if not dosya.exists():
         return None, kaydet
-    eski = json.loads(dosya.read_text("utf-8"))["maddeler"]
+    eski, eski_basliklar = kopya_oku(dosya)
     if len(yeni) < len(eski) / 2:
         raise YanlisSayfa(f"{m['ad']}: metin eksik göründü ({len(yeni)}/{len(eski)} madde)")
     farklar = karsilastir(eski, yeni)
     if not farklar:
-        return None, None
+        return None, kaydet if eski_basliklar is None else None
+    maddeler = [farki_anlat(f, basliklar.get(f["madde"]) or (eski_basliklar or {}).get(f["madde"])) for f in farklar[:80]]
     return {
         "id": f"mbs-{m['no']}-{bugun:%Y%m%d}", "tarih": bugun.isoformat(), "kaynak": "Mevzuat Bilgi Sistemi",
         "bolum": "", "baslik": m["ad"], "url": f"https://www.mevzuat.gov.tr/mevzuat?{q}",
         "tur": "Metin güncellendi", "konular": [m["konu"]],
-        "ozet": {"farklar": farklar[:60], "farkSayisi": len(farklar)}, "not": None, "bildirildi": False,
+        "ozet": {"cumle": ozet_cumlesi(maddeler), "maddeler": maddeler, "toplam": len(farklar)}, "not": None, "bildirildi": False,
     }, kaydet
 
 

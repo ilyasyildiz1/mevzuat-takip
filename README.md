@@ -32,7 +32,7 @@ Resmî Gazete konuları `konular.json`, izlenen yönetmelikler ve Bakanlık sayf
 
 ## Sınırlar
 
-- Tam eski/yeni karşılaştırması yalnızca `izlenenler.json` içindeki yönetmeliklerde ve ilk çalışmadan sonraki değişikliklerde çıkar. Diğerlerinde yalnızca "… ibaresi … şeklinde değiştirilmiştir" kalıbı yakalanır.
+- Önceki metin yalnızca `izlenenler.json` içindeki yönetmeliklerde gösterilir; diğerlerinde ne değiştiği anlatılır ama eski metnin tamamı bulunmaz.
 - Bakanlık listelerinde yayım tarihi değil, ilk görüldüğü gün yazılır. Var olan bir belgenin içi değişirse fark edilmez.
 - PDF olarak yayımlanan metinlerde yalnızca başlık ve bağlantı verilir.
 - Zamanlanmış çalışmalar GitHub'da gecikebilir.
