@@ -61,6 +61,27 @@ dialog textarea,dialog input[type=date]{width:100%;font:inherit;color:inherit;ba
 #bildiri span{flex:1;font-size:15px}
 #bildiri button{min-height:44px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 8px}
 .baslat{padding:20px 0}
+/* Gece paneli */
+[data-tema=gece] .dgm{border-radius:12px}
+[data-tema=gece] .ikili{border:1px solid var(--cizgi);border-radius:12px;overflow:hidden}
+[data-tema=gece] .ikili button[aria-pressed=true]{background:#2b3b5d;color:#fff}
+[data-tema=gece] .aylar{gap:6px;border:0}
+[data-tema=gece] .aylar button{border:1px solid var(--cizgi);border-radius:10px}
+[data-tema=gece] .aylar button[aria-pressed=true]{border-color:var(--ana)}
+[data-tema=gece] .ozet{border:0;padding:0;margin-bottom:10px;font-size:18px;font-weight:600}
+[data-tema=gece] .is{background:var(--kart);border:0;border-left:5px solid #45587f;border-radius:14px;margin-bottom:8px;overflow:hidden}
+[data-tema=gece] .is.yapildi{border-left-color:var(--tamam)}
+[data-tema=gece] .is.gecikti{border-left-color:#ff6b57}
+[data-tema=gece] .is .onay{width:56px;place-items:center}
+[data-tema=gece] .is .ac:first-child{padding-left:16px}
+[data-tema=gece] .onay i{border-radius:50%}
+[data-tema=gece] .yil{background:var(--kart);border:0;border-radius:14px;padding:12px;margin-bottom:8px}
+[data-tema=gece] .yil button{border-radius:6px}
+[data-tema=gece] .yil .var{border:1px solid var(--soluk)}
+[data-tema=gece] .taslak,[data-tema=gece] #bildiri{border-radius:12px}
+[data-tema=gece] dialog h2{font-size:19px;font-weight:700;color:var(--yazi)}
+[data-tema=gece] dialog{border-top:0;border-radius:18px 18px 0 0}
+[data-tema=gece] dialog textarea,[data-tema=gece] dialog input[type=date]{border-color:var(--cizgi);border-radius:10px}
 </style>
 </head>
 <body>

@@ -38,7 +38,7 @@ function gecikti(x){
 }
 
 function satir(x,ayYaz){
-  const {f}=x,kd=kdMi(f.id),d=el('div','is'+(x.yapildi?' yapildi':'')+(kd?' kd':''));
+  const {f}=x,kd=kdMi(f.id),d=el('div','is'+(x.yapildi?' yapildi':'')+(kd?' kd':'')+(gecikti(x)?' gecikti':''));
   const o=el('button','onay');o.type='button';o.append(el('i','',x.yapildi?'✓':''));o.disabled=kd;
   o.setAttribute('aria-label',(x.yapildi?'Onayı kaldır: ':'Yapıldı olarak onayla: ')+f.ad);o.setAttribute('aria-pressed',!!x.yapildi);
   o.onclick=()=>onayla(x);
