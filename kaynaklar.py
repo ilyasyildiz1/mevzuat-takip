@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 from aciklama import goster, ozet_cumlesi
 from ortak import YanlisSayfa, metne_cevir, sade
 
-MADDE = re.compile(r"^((?:EK |GE[ÇC][İi]C[İi] )?MADDE \d+(?:/[A-ZÇĞİÖŞÜ])?)\s*[-–—]", re.I)
+MADDE = re.compile(r"^((?:EK |GE[ÇC][İi][CÇ][İi] )?MADDE \d+(?:/[A-ZÇĞİÖŞÜ])?)\s*[-–—]", re.I)
 EN_UZUN = 6000
 
 
@@ -26,7 +26,7 @@ def bol(metin):
     for satir in metin.split("\n"):
         m = MADDE.match(satir)
         if m:
-            ad = re.sub(r"\s+", " ", m.group(1).replace("i", "İ").upper())
+            ad = re.sub(r"\s+", " ", m.group(1).replace("i", "İ").upper()).replace("GEÇİÇİ", "GEÇİCİ")
             taban, n = ad, 2
             while ad in maddeler:
                 ad, n = f"{taban} ({n})", n + 1
@@ -70,7 +70,8 @@ def karsilastir(eski, yeni):
             continue
         x, y = a.split("\n") if a else [], b.split("\n") if b else []
         for islem, i1, i2, j1, j2 in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
-            if islem != "equal":
+            # Dipnot numarası gibi içeriksiz farkları gösterme.
+            if islem != "equal" and re.search(r"[^\W\d_]{2}", " ".join(x[i1:i2] + y[j1:j2])):
                 farklar.append({"madde": ad, "eski": _kisalt(x[i1:i2]), "yeni": _kisalt(y[j1:j2]),
                                 "butun": not a or not b})
     return farklar
@@ -80,6 +81,9 @@ def farki_anlat(f, baslik):
     if not f["eski"]:
         tur, anlatim = "eklendi", ("Bu madde yeni eklendi. Yönetmelikte önceden böyle bir madde yoktu." if f["butun"]
                                    else "Bu maddeye yeni bir bölüm eklendi. Önceden böyle bir hüküm yoktu.")
+    elif re.search(r"\(Mülga:RG", f["yeni"]) and not re.search(r"\(Mülga:RG", f["eski"]) and re.match(MADDE, f["yeni"]):
+        return {"madde": goster(f["madde"]), "baslik": baslik, "tur": "kaldirildi", "eski": f["eski"], "yeni": None,
+                "anlatim": "Bu madde kaldırıldı, artık geçerli değil."}
     elif not f["yeni"]:
         tur, anlatim = "kaldirildi", ("Bu madde kaldırıldı, artık geçerli değil." if f["butun"]
                                       else "Bu maddenin aşağıdaki bölümü çıkarıldı.")

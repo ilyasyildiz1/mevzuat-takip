@@ -53,6 +53,13 @@ class Mevzuat(unittest.TestCase):
         b = s.maddelere_bol(k.metne_cevir(metin()))
         self.assertEqual(b["MADDE 1"], "MADDE 1- (1) Amaç cümlesi.")
 
+    def test_mulga_ve_dipnot(self):
+        eski = s.maddelere_bol("Madde 1- Eski kurul oluşturulur.\nGEÇİÇİ MADDE 1- Uyum süresi.\nMadde 2- Yürütme.\n(2)")
+        yeni = s.maddelere_bol("Madde 1- (Mülga:RG-30/12/2026-33476)\nGEÇİÇİ MADDE 1- Uyum süresi.\nMadde 2- Yürütme.")
+        self.assertIn("GEÇİCİ MADDE 1", eski)
+        f = [s.farki_anlat(x, None) for x in s.karsilastir(eski, yeni)]
+        self.assertEqual([(x["madde"], x["tur"], x["yeni"]) for x in f], [("Madde 1", "kaldirildi", None)])
+
     def test_yanlis_sayfa_kaydi_bozmaz(self):
         self.al(metin())
         with self.assertRaises(YanlisSayfa):
