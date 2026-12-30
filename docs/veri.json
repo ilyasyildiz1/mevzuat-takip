@@ -1,5 +1,5 @@
 {
- "sonKontrol": "2026-12-30T19:18+03:00",
+ "sonKontrol": "2026-12-31T01:47+03:00",
  "gunler": {
   "2026-12-26": {
    "durum": "tamam"
@@ -15,9 +15,42 @@
   },
   "2026-12-30": {
    "durum": "tamam"
+  },
+  "2026-12-31": {
+   "durum": "tamam"
   }
  },
  "kayitlar": [
+  {
+   "id": "20261231-24",
+   "tarih": "2026-12-31",
+   "kaynak": "Resmî Gazete",
+   "bolum": "TEBLİĞLER",
+   "baslik": "Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-24.pdf",
+   "tur": "Yayım",
+   "konular": [
+    "SUT ve ödeme"
+   ],
+   "ozet": null,
+   "not": "Metin PDF olduğu için ayrıntı çıkarılamadı.",
+   "bildirildi": true
+  },
+  {
+   "id": "20261231-23",
+   "tarih": "2026-12-31",
+   "kaynak": "Resmî Gazete",
+   "bolum": "TEBLİĞLER",
+   "baslik": "Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-23.pdf",
+   "tur": "Değişiklik",
+   "konular": [
+    "SUT ve ödeme"
+   ],
+   "ozet": null,
+   "not": "Metin PDF olduğu için ayrıntı çıkarılamadı.",
+   "bildirildi": true
+  },
   {
    "id": "mbs-4847-20261230",
    "tarih": "2026-12-30",
@@ -632,77 +665,77 @@
   "Özel Hastaneler Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Sağlık Hizmetlerinin Denetimine İlişkin Usul ve Esaslar Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Sağlıkta Kalitenin Geliştirilmesi ve Değerlendirilmesine Dair Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Hasta Hakları Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Kişisel Sağlık Verileri Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Sağlık Hizmetlerinde Tanıtım ve Bilgilendirme Faaliyetleri Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "İş Sağlığı ve Güvenliği Hizmetleri Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Tıbbi Atıkların Kontrolü Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Bakanlık: Genelgeler": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Bakanlık: Yönergeler": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Bakanlık: Usul ve esaslar": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Bakanlık: Rehberler": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   },
   "Bakanlık: Duyurular": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2026-12-30T19:18+03:00"
+   "son": "2026-12-31T01:47+03:00"
   }
  }
 }
