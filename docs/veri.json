@@ -1,5 +1,5 @@
 {
- "sonKontrol": "2027-01-01T19:49+03:00",
+ "sonKontrol": "2027-01-02T01:47+03:00",
  "gunler": {
   "2026-12-26": {
    "durum": "tamam"
@@ -23,9 +23,52 @@
    "durum": "hata",
    "neden": "içindekiler listesi bulunamadı",
    "uyarildi": true
+  },
+  "2027-01-02": {
+   "durum": "tamam"
   }
  },
  "kayitlar": [
+  {
+   "id": "20270102-1",
+   "tarih": "2027-01-02",
+   "kaynak": "Resmî Gazete",
+   "bolum": "YÖNETMELİK",
+   "baslik": "Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-1.htm",
+   "tur": "Yayım",
+   "konular": [
+    "Diğer sağlık"
+   ],
+   "ozet": {
+    "kaldirilan": [],
+    "yururluk": "Bu Yönetmelik yayımı tarihinde yürürlüğe girer.",
+    "cumle": "Yeni düzenleme, 19 madde.",
+    "konulari": [
+     "Amaç",
+     "Kapsam",
+     "Dayanak",
+     "Tanımlar",
+     "KUDEK’in kurulması",
+     "KUDEK’in teşkili",
+     "Çalışma usul ve esasları",
+     "KUDEK’in görevleri",
+     "Genel esaslar",
+     "Başvuruların değerlendirilmesi",
+     "Karar türleri",
+     "Ret kararına itiraz",
+     "İzleme",
+     "Denetim ve yaptırım",
+     "Arşivleme",
+     "Diğer hususlar",
+     "Geçiş hükmü",
+     "Yürürlük",
+     "Yürütme"
+    ]
+   },
+   "not": null,
+   "bildirildi": true
+  },
   {
    "id": "sb-TR-129591",
    "tarih": "2026-12-31",
@@ -715,77 +758,77 @@
   "Özel Hastaneler Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Sağlık Hizmetlerinin Denetimine İlişkin Usul ve Esaslar Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Sağlıkta Kalitenin Geliştirilmesi ve Değerlendirilmesine Dair Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Hasta Hakları Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Kişisel Sağlık Verileri Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Sağlık Hizmetlerinde Tanıtım ve Bilgilendirme Faaliyetleri Hakkında Yönetmelik": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "İş Sağlığı ve Güvenliği Hizmetleri Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Tıbbi Atıkların Kontrolü Yönetmeliği": {
    "grup": "Mevzuat Bilgi Sistemi",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Bakanlık: Genelgeler": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Bakanlık: Yönergeler": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Bakanlık: Usul ve esaslar": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Bakanlık: Rehberler": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   },
   "Bakanlık: Duyurular": {
    "grup": "Sağlık Bakanlığı",
    "durum": "tamam",
-   "son": "2027-01-01T19:49+03:00"
+   "son": "2027-01-02T01:47+03:00"
   }
  }
 }
